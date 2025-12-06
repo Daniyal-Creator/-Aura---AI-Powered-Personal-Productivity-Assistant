@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Focus styles */
+.focus-visible {
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+}
+
+/* Animation for task cards */
+.task-card {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.task-card:hover {
+  @apply shadow-md scale-[1.02];
+}
+
+/* Custom markdown styles */
+.markdown {
+  @apply prose prose-slate dark:prose-invert max-w-none;
+}
+
+.markdown h1 {
+  @apply text-2xl font-bold;
+}
+
+.markdown h2 {
+  @apply text-xl font-semibold;
+}
+
+.markdown h3 {
+  @apply text-lg font-medium;
+}
+
+.markdown p {
+  @apply mb-4;
+}
+
+.markdown ul {
+  @apply list-disc pl-6 mb-4;
+}
+
+.markdown ol {
+  @apply list-decimal pl-6 mb-4;
+}
+
+.markdown li {
+  @apply mb-1;
+}
+
+.markdown code {
+  @apply bg-muted px-1 py-0.5 rounded text-sm font-mono;
+}
+
+.markdown pre {
+  @apply bg-muted p-4 rounded-lg overflow-x-auto;
+}
+
+.markdown pre code {
+  @apply bg-transparent p-0;
+}
+
+/* Drag and drop styles */
+.drag-preview {
+  @apply opacity-50 transform rotate-2;
+}
+
+.drop-target {
+  @apply border-2 border-dashed border-primary bg-primary/5;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-muted border-t-primary;
+}
+
+/* AI enhancement button styles */
+.ai-button {
+  @apply relative overflow-hidden;
+}
+
+.ai-button::before {
+  @apply absolute inset-0 bg-gradient-to-r from-purple-500/20 to-blue-500/20 -z-10;
+  content: '';
+}
+
+.ai-button:hover::before {
+  @apply from-purple-500/30 to-blue-500/30;
+}
+
+/* Task priority colors */
+.priority-high {
+  @apply border-l-4 border-l-red-500;
+}
+
+.priority-medium {
+  @apply border-l-4 border-l-yellow-500;
+}
+
+.priority-low {
+  @apply border-l-4 border-l-green-500;
+}
+
+/* Meeting status colors */
+.meeting-upcoming {
+  @apply bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800;
+}
+
+.meeting-in-progress {
+  @apply bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800;
+}
+
+.meeting-completed {
+  @apply bg-gray-50 dark:bg-gray-950 border-gray-200 dark:border-gray-800;
+}
